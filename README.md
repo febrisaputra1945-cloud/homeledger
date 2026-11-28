@@ -30,3 +30,13 @@ node --test tests/*.test.js
 ```
 
 The tests cover the budget arithmetic, the dataset's internal consistency, the site's offline discipline (no network references), the screenshots' size and format, and the hand-in program's double-run determinism.
+
+## make.fun Bounty
+
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/febrisaputra1945-cloud/homeledger/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/febrisaputra1945-cloud/homeledger/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
+Bounty: https://make.fun/bounty/best-household-budget-site-20261126-1457
