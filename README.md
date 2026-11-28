@@ -1,35 +1,13 @@
-# HomeLedger — Household Budget
 
-A household budget site for the make.fun `best-household-budget-site-20261126-1457` bounty. It follows one household — Maya and Daniel Hartono, with Sofia (9) and Leo (6) — through June to November 2026: real take-home pay, every purchase, a budget per category, five savings goals, and a planner that checks the month against the 50/30/20 rule.
+# HomeLedger
 
-## Run it
+**A simple, transparent household budget dashboard.**
 
-```sh
-node serve.ts
-# http://localhost:8080
-```
+HomeLedger is a household finance management website built for the make.fun **Best Household Budget Site** bounty.
 
-## What it does
+It follows the fictional Hartono household — Maya and Daniel, with Sofia (9) and Leo (6) — across six months of household finances, from June to November 2026.
 
-- **Overview** (`#/`): the month at a glance — income, spending, savings and what is left over; a donut of spending by category; the biggest categories against their budgets; recent transactions; savings-goal progress; bills coming up.
-- **Income** (`#/income`): salaries and freelance work for the month, plus income versus spending over the last six months. Add an income entry and the totals move at once.
-- **Expenses** (`#/expenses`): every purchase in the month, filterable by category and searchable by merchant. Add, edit or delete a transaction — the dashboard, categories and reports update immediately.
-- **Categories** (`#/categories`): each category's budget against what the month actually cost, with what is left or how far over it ran.
-- **Goals** (`#/goals`): five savings goals with progress, months to go at the current pace, contributions, and a form to start a new goal.
-- **Planner** (`#/planner`): set next month's budget line by line, see the remainder live, and check the month against the 50/30/20 rule. Saving the plan makes the category budgets follow it.
-- **Reports** (`#/reports`): six months side by side — income, spending, savings and what was left — with a bar chart, the top costs, and plain-language insights. Prints a clean one-page summary.
-
-## How it is built
-
-Plain static files under `app/` — no build step, no network requests, no library. `data.js` holds the household's figures (every total is computed from the same transaction list, so the pages can never disagree), `budget.js` is the pure arithmetic, `charts.js` builds the SVG charts, `views.js` renders each route, and `main.js` wires the router and every control. `main.ts` hands the site in: it copies `app/` and `screenshots/` to the output directory and writes `dossier.json` with the kit's vendored library.
-
-## Tests
-
-```sh
-node --test tests/*.test.js
-```
-
-The tests cover the budget arithmetic, the dataset's internal consistency, the site's offline discipline (no network references), the screenshots' size and format, and the hand-in program's double-run determinism.
+The application brings income, expenses, category budgets, savings goals, and monthly planning together in one place.
 
 ## make.fun Bounty
 
@@ -39,4 +17,176 @@ The tests cover the budget arithmetic, the dataset's internal consistency, the s
 
 [![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/febrisaputra1945-cloud/homeledger/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
 
-Bounty: https://make.fun/bounty/best-household-budget-site-20261126-1457
+**Competition:** [Make the Best Household Budget Site](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+
+---
+
+## Overview
+
+Managing a household budget should not require complicated spreadsheets or multiple disconnected tools.
+
+HomeLedger provides a unified view of household finances, helping users understand where their money goes, track financial goals, and plan the next month with greater clarity.
+
+The application uses one consistent transaction dataset so that income, expenses, category totals, and reports remain synchronized.
+
+## Features
+
+### Dashboard
+- Monthly income, spending, savings, and remaining balance.
+- Spending breakdown by category.
+- Largest categories compared with their budgets.
+- Recent transactions.
+- Savings-goal progress.
+- Upcoming bills.
+
+### Income Management
+- View salary and freelance income.
+- Compare income and spending over six months.
+- Add income entries.
+- Automatically update financial totals.
+
+### Expense Management
+- Browse monthly purchases and expenses.
+- Filter transactions by category.
+- Search transaction records.
+- Add, edit, and delete transactions.
+- Instantly synchronize dashboard, category, and report data.
+
+### Category Budgets
+- Compare each category's budget with actual spending.
+- See remaining budget or overspending.
+- Identify categories that need attention.
+
+### Savings Goals
+- Create and manage savings goals.
+- Track contributions and progress.
+- Monitor estimated time to completion.
+- Set starting amounts for new goals.
+
+### Monthly Budget Planner
+- Plan next month's budget category by category.
+- See remaining allocations update live.
+- Apply the 50/30/20 budgeting rule.
+- Save a monthly budget plan.
+
+### Financial Reports
+- Review six months of household finances.
+- Compare income, expenses, and savings.
+- Explore spending charts and top expense categories.
+- Read plain-language financial insights.
+- Print a clean, one-page summary.
+
+---
+
+## Household Dataset
+
+The demonstration follows one fictional household from June through November 2026.
+
+| Data | Included |
+|---|---|
+| Household | Maya and Daniel Hartono |
+| Children | Sofia (9) and Leo (6) |
+| Financial period | June–November 2026 |
+| Transactions | Income and household expenses |
+| Budget categories | Category-based allocations |
+| Savings goals | 5 goals |
+| Budget planning | 50/30/20 rule |
+
+All financial views use the same underlying transaction dataset to maintain consistent calculations.
+
+## Getting Started
+
+### Requirements
+
+- Node.js
+- A terminal or command prompt
+- A modern web browser
+
+### Run locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/febrisaputra1945-cloud/homeledger.git
+cd homeledger
+```
+
+Start the local server:
+
+```bash
+node serve.ts
+```
+
+Open the application:
+
+```text
+http://localhost:8080
+```
+
+No build step or external library installation is required for the static application.
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+node --test tests/*.test.js
+```
+
+The tests cover:
+
+- Budget arithmetic.
+- Dataset internal consistency.
+- Offline behavior and absence of network references.
+- Screenshot dimensions and format.
+- Deterministic behavior of the hand-in program across repeated runs.
+
+## Technical Architecture
+
+HomeLedger uses plain static files without a build step, external libraries, or network requests.
+
+| File | Responsibility |
+|---|---|
+| `data.js` | Household transaction data and financial figures |
+| `budget.js` | Budget calculations and financial arithmetic |
+| `charts.js` | SVG chart generation |
+| `views.js` | Page rendering and route views |
+| `main.js` | Application routing and user interactions |
+| `main.ts` | Hand-in program and output generation |
+
+The application is designed around a single source of financial data. Totals are computed from the same transaction list to keep different pages consistent.
+
+## Design Principles
+
+- **Clarity:** Financial information should be easy to understand.
+- **Consistency:** Every page uses the same underlying financial data.
+- **Simplicity:** No unnecessary build process or external dependencies.
+- **Offline-first:** The application does not rely on network requests.
+- **Practicality:** Budget planning and financial tracking should work together.
+
+## Project Structure
+
+```text
+homeledger/
+├── app/
+├── screenshots/
+├── tests/
+├── data.js
+├── budget.js
+├── charts.js
+├── views.js
+├── main.js
+├── main.ts
+├── serve.ts
+└── README.md
+```
+
+## License
+
+This project is released under the MIT License.
+
+---
+
+**Built for the make.fun Best Household Budget Site competition.**
+
+[Visit the make.fun bounty](https://make.fun/bounty/best-household-budget-site-20261126-1457)
