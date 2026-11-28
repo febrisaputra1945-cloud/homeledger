@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLedger — Household Budget</title>
+<meta name="description" content="HomeLedger: the Hartono household's budget — income, spending by category, savings goals, a planner and monthly reports, all in one place.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="HomeLedger home"><span class="brand-mark" aria-hidden="true">H</span> HomeLedger</a>
+  <nav class="mainnav" aria-label="Sections">
+    <a href="#/" data-route="/">Overview</a>
+    <a href="#/income" data-route="/income">Income</a>
+    <a href="#/expenses" data-route="/expenses">Expenses</a>
+    <a href="#/categories" data-route="/categories">Categories</a>
+    <a href="#/goals" data-route="/goals">Goals</a>
+    <a href="#/planner" data-route="/planner">Planner</a>
+    <a href="#/reports" data-route="/reports">Reports</a>
+  </nav>
+  <p class="household">The Hartono Family · November 2026</p>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="site-footer">
+  <p>HomeLedger — a household budget site. All figures are the Hartono family's own budget for June–November 2026, kept on this device; nothing leaves it and nothing is fetched over the network.</p>
+  <p><a href="#/planner">Plan next month</a> · <a href="#/reports">Monthly reports</a> · <a href="#/goals">Savings goals</a></p>
+</footer>
+</body>
+</html>
